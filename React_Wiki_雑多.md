@@ -64,3 +64,30 @@ export default function SelectStyle({ mode }) {
   )
 }
 ```
+
+## props.childenプロパティ
++ 呼び出し元要素の配下のすべてのJSX要素を取得できる.
++ props.childrenはJSX要素の配列.
++ Reactでは複数の子要素を区別するための仕組みを標準でもたない.
+
+### props.childrenを下位コンポーネント内から取得する方法
+#### 1. Propsを使う
+```
+export default function TitledPanel({ title, body }) {
+  return (
+    ~
+    { title }
+    <hr/>
+    { body }
+  )
+}
+
+root.render(<TitledPanel 
+  title= {
+    <p>野球部</p>
+  }
+  body={
+    <p>部員募集中!</>
+  } ></TitledPanel>
+)
+```
