@@ -122,3 +122,36 @@ root.render(
   </TitledPanel>
 )
 ```
+
+#### 3. 関数オブジェクト(アロー関数)を配下コンポーネントに渡して抽出
++ 宣言的コーディング
++ props.childrenプロパティが表すコンテンツはあくまで、呼び出し元スコープなので、
++ コンポーネント配下の情報には, アクセスできない. そこで, childrenに関数オブジェクトを渡す
+```
+export default function ListTemplate({ src, children }) {
+  return (
+    <dl>
+      { src.map(elem => (
+        <React.Fragment key={elem.isbn}>
+          { children(elem) }
+        </React.Fragment>
+        )
+  )}
+  </dl>
+  )
+}
+
+root.render(<ListTemplate src={ books }>
+  { (elem) => {
+    <>
+      <dt>
+        <a href={'https://wings.msn.to/books/${elem.isbn}/${elem.isbn}.jpg'}>
+          { elem.title } ({ elem.price}円)
+        </a>
+      </dt>
+      <dd> { elem.summary } </dd>
+    </>
+  }}
+  </ListTemplate>
+)
+```
