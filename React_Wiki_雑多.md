@@ -82,6 +82,7 @@ export default function TitledPanel({ title, body }) {
   )
 }
 
+// 基本的
 root.render(<TitledPanel 
   title= {
     <p>野球部</p>
@@ -90,4 +91,27 @@ root.render(<TitledPanel
     <p>部員募集中!</>
   } ></TitledPanel>
 )
+```
+
+#### 2. childrenから目的のJSX要素を取り出す
+```
+export default function TitledPanel({ children }) {
+  // key属性がtitle/bodyであるJSX要素を取得
+  const title = children.find(elem => elem.key == 'title')
+  const body = children.find(elem => elem.key == 'body')
+
+  return (
+    <div style={{
+      margin: 50,
+      padding: 5,
+      border: '1px solid #0000',
+      width: 'fit-content',
+      boxShadow: '10px 5px 5px #9999',
+      backgroundColor: '#ffff'
+    }}>
+      { title }
+      <hr/>
+      { body }
+  )
+}   
 ```
