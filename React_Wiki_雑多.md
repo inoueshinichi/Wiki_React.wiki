@@ -113,5 +113,12 @@ export default function TitledPanel({ children }) {
       <hr/>
       { body }
   )
-}   
+}
+
+root.render(
+  <TitledPanel>
+    <p key="title">タイトル</p>
+    <p key="body">ボディ</p>
+  </TitledPanel>
+)
 ```
