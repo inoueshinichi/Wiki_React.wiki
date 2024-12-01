@@ -253,3 +253,22 @@ const handleChild = e => {
 2. アラート表示("#my run")
 3. アラート表示("#parent run")
 4. なし
+
+### キャンセルできないイベントも存在する
++ e.cancerableメンバでチェック
+
+### イベントハンドラのオプションを設定
++ JS標準のaddEventListener()メソッドのオプションで調整
+
+#### オプション
+| オプション名 | 効果 | Reactに存在するか |
+| :-- | :-- | :-- |
+| capture | キャプチャフェーズで実行する | ◯ |
+| once | 初回イベントのみハンドラを実行する | ✕ |
+| passive | Passiveモードで実行する | ✕ |
++ `once`と`passive`は, Reactに存在しないので, イベントハンドラ内で`addEventListner()とremoveEventListner()`を使用して設定する
+
+##### 例
+```
+
+```
