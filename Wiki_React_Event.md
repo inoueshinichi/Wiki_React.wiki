@@ -192,3 +192,25 @@ div (ターゲットフェーズ: イベント発生元を特定)
 + イベント処理はイベント発生元だけで実行されるとは限らない.
 + Reactはバブリングフェーズでイベントをキャプチャする
 
+## バブリングフェーズでのイベントキャプチャ
++ Reactのデフォルトの挙動
+
+```
+export default function EventPropagation() {
+  const handleParent = e => alert('#parent run')
+  const handleMy = e => alert('#my run')
+  const handleChild = e => alert('#child run')
+  
+  return (
+    <div id='parent' onClick={ e => handlePanrent() }>
+      親要素
+      <div id="my" onClick={ e => handleMy() }>
+        現在要素
+        <a id="child" href="~" onClick={ e => handleChild() }>
+          リンク(子要素)
+        </a>
+      </div>
+   </div>
+  )
+}
+```
