@@ -1,8 +1,24 @@
 # Reactで利用できるイベント
++ Reactのイベントオブジェクトは, DOMネイティブオブジェクトをWrapしたSyntheticEvent(合成イベント)
 
 ## 参考
 + 
 + 
+
+## 使用例
+```
+const handleMousemove = e => {
+  setScreen({ x: e.screenX, y: e.screenY })
+  setPage({ x: e.pageX, y: e.pageY })
+  setClient({ x: e.clientX, y: e.clientY })
+  setOffset({ x: e.nativeEvent.OffsetX, y: e.nativeEvent.OffsetY })
+}
+
+return (
+  <div id="main" onMouseMove={ handleMousemove } > ~ </div>
+  )
+}
+```
 
 ### アニメーション
 + onAnimationStart: CSSアニメーションの開始時
@@ -86,6 +102,12 @@
 + e.screenY: 画面上でのY座標
 + e.nativeEvent.offsetX: コンポーネント(DOM)上でのX座標
 + e.nativeEvent.offsetY: コンポーネント(DOM)上でのY座標
++ e.deltaMode: デルタ値の単位
++ e.deltaX: スクロール量X
++ e.deltaY: スクロール量Y
++ e.deltaZ: スクロール量Z
+
+
 
 
 #### e.eventPhase
