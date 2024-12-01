@@ -148,7 +148,8 @@ export default function EventArgs() {
 ```
 
 ## JSX Propsの独自データ属性を利用する
-+ JSX Propsの`data-type`は, イベントハンドラ内で`e.target.dataset.type`という独自データ属性にできる.
++ JSX Propsの`data-XXX`は, イベントハンドラ内で`e.target.dataset.XXX`という独自データ属性にできる.
++ XXXは, 1: 小文字の英数字, 2: ハイフン(-), 3: ドット(.), 4: コロン(:)の4つから構成できる.
 
 ### 例2
 ```
