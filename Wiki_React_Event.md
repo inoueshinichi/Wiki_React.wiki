@@ -51,3 +51,27 @@
 
 ### エラー
 + onError
+
+## イベントオブジェクト
++ e.target: イベント発生元の要素
++ e.currentTarget: イベントハンドラが登録されている要素
+
+### イベントオブジェクトのメンバ
++ e.target.id: イベント発生元のid値を示す.
++ e.timestamp: イベント発生日時
++ e.bubbles: イベントがバブリングするか否か
++ e.cancelable: イベントをキャンセルできるか
++ e.defaultPrevented: `preventDefault`が呼び出されたか否か
++ e.isTrusted: イベントがユーザ操作によって発生したか否か
+
+#### e.eventPhase
++ イベント発生フェーズ
+| 値 | メンバ名 | フェーズ |
+| :-- | :-- | :-- |
+| 0 | NONE | 未処理 |
+| 1 | CAPTURING_PHASE | キャプチャーフェーズ |
+| 2 | AT_TARGET | ターゲットフェーズ |
+| 3 | BUBBLING_PHASE | バブリングフェーズ |
+
+### イベントオブジェクトのメソッド
+
