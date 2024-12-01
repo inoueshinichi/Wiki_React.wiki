@@ -121,4 +121,6 @@ return (
 | 3 | BUBBLING_PHASE | バブリングフェーズ |
 
 ### イベントオブジェクトのメソッド
++ e.preventDefault(): 規定動作のキャンセル
++ e.stopPropagation(): イベントの伝播を停止
 
