@@ -270,22 +270,25 @@ const handleChild = e => {
 
 ##### 例
 ```
-import React, { useRef } from 'react'
-export default function CustomComp() {
-  const elem = useRef(null)
+import React, { useRef, useEffect } from 'react'
+export default function OnceComp() {
 
-  options = {
-    capture: false,
-    once: true,
-    passive: false,
+  const handleClick = e => { ... }
+  const divRefElem = useRef(null)
+  
+  useEffect(() => {
+    // コンポーネント起動時にリスナーを設定
+    const div = divRefElem.current
+    divRefElem.addEventListner('onclick', handleClick, { once: true })
+    
+    return (() => {
+      divRefElem.removeListner('onclick', handleClick)
+    })
   }
 
-  elem.addEventListner("onclick", () => { ... }, options)
-  // elem.removeEventLister("onclick")
-
   return (
-    <div id="my-target" rel={elem} onClick={ ... }>
-      カスタムクリック
+    <div id="my-target" rel={divRefElem} onClick={ e => handleClick() }>
+      カスタムクリック(Once)
     </div>
   )
 }   
@@ -317,3 +320,4 @@ export default function EventOnce() {
   )
 }
 ```
+
