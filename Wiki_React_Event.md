@@ -63,6 +63,17 @@
 + e.cancelable: イベントをキャンセルできるか
 + e.defaultPrevented: `preventDefault`が呼び出されたか否か
 + e.isTrusted: イベントがユーザ操作によって発生したか否か
++ e.animationName: アニメーション名
++ e.elapsedTime: アニメーションの実行時間
++ e.clipboardData: クリップボード情報(DataTransferオブジェクト)
++ e.data: 入力中or確定した文字列
++ e.dataTransfer: ドラッグデータ(DataTransferオブジェクト)
++ e.relatedTarget: イベントによってフォーカスを得た(失った)要素
++ e.key: 押されたキーの値
++ e.altKey: Altが押されているか否か
++ e.ctrlKey: Ctrlが押されているか否か
++ e.metaKey: メタキー(WindowsキーやmacOSコマンドキー)が押されているか否か
++ e.shiftKey: Shiftキーが押されているか否か　
 
 #### e.eventPhase
 + イベント発生フェーズ
