@@ -270,5 +270,6 @@ const handleChild = e => {
 
 ##### 例
 ```
-
+export default function CustomComp() {
+  
 ```
