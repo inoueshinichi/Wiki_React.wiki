@@ -74,9 +74,23 @@
 + e.ctrlKey: Ctrlが押されているか否か
 + e.metaKey: メタキー(WindowsキーやmacOSコマンドキー)が押されているか否か
 + e.shiftKey: Shiftキーが押されているか否か　
++ e.button: 押されたマウスボタン. 0: 左ボタン, 1: 中央ボタン, 2: 右ボタン
++ e.buttons: マウスのどのボタンが押されているか(複数の場合の合計値)
++ e.clientX: ブラウザ上のX座標
++ e.clientY: ブラウザ上のY座標
++ e.movementX: 直前のX座標との差分
++ e.movementY: 直前のY座標との差分
++ e.pageX: ベージ上でのX座標
++ e.pageY: ページ上でのY座標
++ e.screenX: 画面上でのX座標
++ e.screenY: 画面上でのY座標
++ e.nativeEvent.offsetX: コンポーネント(DOM)上でのX座標
++ e.nativeEvent.offsetY: コンポーネント(DOM)上でのY座標
+
 
 #### e.eventPhase
 + イベント発生フェーズ
+
 | 値 | メンバ名 | フェーズ |
 | :-- | :-- | :-- |
 | 0 | NONE | 未処理 |
