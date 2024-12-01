@@ -321,3 +321,33 @@ export default function EventOnce() {
 }
 ```
 
+## 非Passiveモードでイベントハンドラを設定する
++ ReactはデフォルトでPassiveモード
++ Passiveモード: ハンドラがpreventDefault()を呼び出さないことがわかっている場合でも, イベント結果がブラウザに反映されるために必ずpreventDefault()メソッドの可否判定をするモード
++ `wheel`イベントなど明らかにpreventDefault()を使わないとわかっている場合, Passiveモードは非効率で, スクロール反映が遅延する
++ ReactだとwheelイベントでpreventDefault()を呼ぶと必ずエラーになるので, 対策として, useRef, useEffect, addEventListener, removeEventListenerを用いる.
+
+### 例: 非Passiveモードでwheelイベントを実行する
+```
+import React, { useRef, useEffect } from 'react'
+
+export default function WheelEventWithNonPassiveComp() {
+  const handleWheel = e => e.preventDefault()
+
+  const divRefWheelElem = useRef(null)
+  useEffect(() => {
+    const divElem = divRefWheelElem.current
+    divElem.addEventListener("wheel", handleWheel, { passive: false })
+    
+    return (() => {
+      divElem.removeEventListener('wheel', handleWheel)
+    })
+  })
+
+  return (
+    <div ref={divRefWheelElem} className="box" onWheel={ handleWheel }>
+      ホイール回しデモ
+    </div>
+  )
+}
+```
