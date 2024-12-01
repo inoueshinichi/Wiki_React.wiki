@@ -214,3 +214,22 @@ export default function EventPropagation() {
   )
 }
 ```
+1. アラート表示(#child run)
+2. アラート表示(#my run)
+3. アラート表示(#parent run)
+4. リンク先ページに移動
+
+## キャプチャフェーズでイベントをキャッチする場合
++ `onXxxx`属性を`onXxxxCapture`属性に変更
+1. アラート表示(#parent run)
+2. アラート表示(#my run)
+3. アラート表示(#child run)
+4. リンク先ページに移動
+
+## 伝播の抑制
+```
+const handleChild = e => {
+  e.stopPropagation()
+  alert("#child run")
+}
+```
