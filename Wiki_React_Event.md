@@ -270,6 +270,23 @@ const handleChild = e => {
 
 ##### 例
 ```
+import React, { useRef } from 'react'
 export default function CustomComp() {
-  
+  const elem = useRef(null)
+
+  options = {
+    capture: false,
+    once: true,
+    passive: false,
+  }
+
+  elem.addEventListner("onclick", () => { ... }, options)
+  // elem.removeEventLister("onclick")
+
+  return (
+    <div id="my-target" rel={elem} onClick={ ... }>
+      カスタムクリック
+    </div>
+  )
+}   
 ```
