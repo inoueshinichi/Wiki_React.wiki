@@ -124,3 +124,48 @@ return (
 + e.preventDefault(): 規定動作のキャンセル
 + e.stopPropagation(): イベントの伝播を停止
 
+## イベントハンドラに任意の引数を渡す
+
+### 例1
+```
+export default function EventArgs() {
+  const current = (e, type) => {
+    const d = new Data()
+    switch(type) {
+      case: 'data':
+        console.log(`${e.target.id}: ${d.toLocalseDateString()}`)
+        break
+     ~
+     }
+  }
+
+  return (
+    <div>
+      <button id="date" onClick={ e => current(e, "date") }>現在日付</button>
+    </div>
+  )
+}
+```
+
+## JSX Propsの独自データ属性を利用する
++ JSX Propsの`data-type`は, イベントハンドラ内で`e.target.dataset.type`という独自データ属性にできる.
+
+### 例2
+```
+export default function EventArgs2() {
+  const current = e => {
+    const type = e.target.dataset.type
+    const d = new Date()
+    switch(type) {
+      case 'date':
+        console.log(`#{e.target.id}: ${d.toLocalDateString()}`)
+    }
+  }
+  
+  return (
+    <div>
+      <button id='date' data-type='data' onClick={ e => current() }>現在時刻</button>
+    </div>
+  )
+}
+```
