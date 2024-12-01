@@ -290,3 +290,30 @@ export default function CustomComp() {
   )
 }   
 ```
+
+## イベントハンドラを初回のみ実行する(addEventListerを使わない方法?)
+
+```
+import React, { useState } from 'React'
+
+export default function EventOnce() {
+  // クリック済みかチェックするフラグ
+  const [clicked, setClicked] = useState(false)
+  // 今日の運勢
+  const [result, setResult] = useState('-')
+  const handleClick = e => {
+    // 未クリックの場合, 運勢を算出
+    if (!clicked) {
+      setResult(Math.floor(Math.random() * 100 + 1))
+      setClicked(true)
+    }
+  }
+
+  return (
+    <>
+      <button onClick={handleClick}>結果表示</button>
+      <p>今日の運勢は, {result}点です.</p>
+    </>
+  )
+}
+```
