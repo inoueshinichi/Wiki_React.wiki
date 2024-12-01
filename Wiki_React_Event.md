@@ -18,3 +18,36 @@
 + onCompositionStart: IMEが新しい変換セッションを開始したとき
 + onCompositionUpdate: IMEの現セッションに新しい文時が入力されたとき
 + onCompositionEnd: IMEの現在のセッションが終了/キャンセルされたとき
+
+### ドラッグ&ドロップ
++ onDragStart
++ onDragEnd
++ onDragEnter
++ onDragLeave
++ onDragOver (数100ms単位でイベントが発生)
++ onDrop
+
+### フォーカス
++ onFocus
++ onBlur
+
+### キーボード
++ onKeyDown
++ onKeyUp
+
+### マウス
++ onClick
++ onMouseEnter
++ onMouseOver
++ onMouseDown
++ onMouseUp
++ onMouseLeave
++ onMouseOut
+
+### その他
++ onScroll
++ onWheel
++ onContextMenu
+
+### エラー
++ onError
