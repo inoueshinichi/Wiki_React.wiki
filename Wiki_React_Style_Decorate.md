@@ -1,5 +1,5 @@
 # スタイルをコンポーネントに適用する方法
-+ スタイルデコレータパターン
++ デコレータパターン
 
 ## 参考
 + 
@@ -30,4 +30,31 @@ export default function StyledPanel({children}) {
   <p>ようこそ!</p>
 </StyledPannel>
 
+```
+
+## propsを用いて複数のJSX要素をテンプレートに渡す
++ {children}ではなく, 個別のpropsを利用する
+
+```
+export default function TitledPanel({title, body}) {
+  return (
+    <div style={{
+      margin: 50,
+      padding: 5,
+      border: '1px solid #000',
+      width: 'fit-content',
+      boxShadow: '10px 5px 5px #999',
+      backgroundColor: '#fff'
+    }}>
+      {title}
+      <hr />
+      {body}
+    </div>
+  )
+}
+
+<TitledPanel 
+  title={<p>メンバー募集!</p>}
+  body={<p>ようこそ!</p>}
+</TitledPanel>
 ```
