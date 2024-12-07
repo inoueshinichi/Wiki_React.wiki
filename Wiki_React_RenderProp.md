@@ -5,7 +5,7 @@
 + 
 + 
 
-## 描画用関数本体を下位コンポーネントに渡す
+## 描画用関数本体をpropsとして下位コンポーネントに渡す
 ```
 export default ListTemplate({src, render}) {
   return (
@@ -31,4 +31,28 @@ export default ListTemplate({src, render}) {
 />
 ```
 
-## 
+## 関数本体をchildrenとして下位コンポーネントに渡す方法
+```
+export default function ListTemplate({src, children}) {
+  return (
+    <dl>
+      { src.map(elem => (
+        <React.Fragment key={elem.isbn}>
+          {children(elem)}
+        </React.Fragment>
+       ))}
+    </dl>
+  )
+}
+
+<ListTemplate src={books}>
+  { elem => (
+    <>
+      <dt>
+        <a href='...'>{elem.title} ({elem.price}円)</a>
+      </dt>
+      <dd>{elem.summary}</dd>
+    </>
+  )}
+</ListTemplate>
+```
