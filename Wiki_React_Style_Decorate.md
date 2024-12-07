@@ -84,4 +84,9 @@ export default function TitledPanel({children}) {
    </div>
   )
 }
+
+<TitledPanel>
+  <p key="title">メンバー募集!</p>
+  <p key="body">ようこそ</p>
+</TitledPanel>
 ```
