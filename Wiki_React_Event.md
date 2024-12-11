@@ -2,7 +2,7 @@
 + Reactのイベントオブジェクトは, DOMネイティブオブジェクトをWrapしたSyntheticEvent(合成イベント)
 
 ## 参考
-+ 
++ https://qiita.com/akifumii/items/539e4af7ed4d068c0144
 + 
 
 ## 使用例
@@ -274,15 +274,15 @@ import React, { useRef, useEffect } from 'react'
 export default function OnceComp() {
 
   const handleClick = e => { ... }
-  const divRefElem = useRef(null)
+  const divRefElem = useRef<ReactDivElement>(null)
   
   useEffect(() => {
     // コンポーネント起動時にリスナーを設定
     const div = divRefElem.current
-    divRefElem.addEventListner('onclick', handleClick, { once: true })
+    divRefElem?.addEventListner('onclick', handleClick, { once: true })
     
     return (() => {
-      divRefElem.removeListner('onclick', handleClick)
+      divRefElem?.removeListner('onclick', handleClick)
     })
   }
 
