@@ -58,3 +58,42 @@ react.render(
 
 ```
 
+## ErrorBoundaryで詳細なエラーメッセージを生成する
++ △ fallback属性を使う
++ ◯ fallbackRender属性を使う
+
+```
+ErrorRetryRoot.js
+
+
+import { ErrorBoundary } from 'react-error-boundary'
+import ErrorRetryThrow from './ErrorRetryThrow'
+
+export default function ErrorRetryRoot() {
+
+  // エラー時に実行される処理
+  const handleFallback = ({ error, resetErrorBoundary}) => {
+    const handleClick = () => resetErrorBoundary()
+    return (
+      <div>
+        <h4>以下のエラーが発生しました</h4>
+        <p>{error.message}</p>
+        <button type="button" onClick={handleClick}>Retry</button>
+      </div>
+    )
+  }) // handleFallback
+
+  // output
+  const handleReset = () => console.log('Reset')
+  return (
+    <>
+      <h3>ErrorBoundaryでfallbackRender属性を使う</h3>
+      <ErrorBoundary onReset={handleReset} fallbackRender={handleFallback}>
+        <ErrorRetryThrow />
+      </ErrorBoundary>
+    </>
+  )
+
+} // ErrorRetryRoot 
+```
+
