@@ -2,7 +2,7 @@
 + (fetch API & useEffect) を (fetch API & React Query) でコードを簡略化
 
 ## 参考
-+ axios ライブラリ
++ 類似ライブラリ: axios
 + 
 
 ## インストール
