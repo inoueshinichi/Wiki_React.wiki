@@ -1,4 +1,5 @@
 # React Query ライブラリを利用する方法
++ (fetch API & useEffect) を (fetch API & React Query) でコードを簡略化
 
 ## 参考
 + axios ライブラリ
@@ -59,6 +60,64 @@ export default function QueryFetch({ id }) {
     </figure>
   )
 }
+```
+
+## React Query を用いる方法
+```
+QueryBasic.js
+
+import { useQuery } from 'react-query'
+
+const sleep = delay => new Promise(resolve => setTimeout(resolve, delay))
+
+// Fetch API
+const fetchWheather = async () => {
+  await sleep(2000) // ダミーディレイ
+  const res = await fetch(
+    'https://api.openweathermap.org/data/2.5/weather?q=Tokyo&lang=ja&appid=XXXXXX')
+  
+  // 追加
+  if (res.ok) {
+    return res.json()
+  }
+
+  // 追加
+  throw new Error(res.statusText)
+}
+
+export default function QueryFetch() {
+  // 変更点
+  const { data, isLoading, isError, error } = useQuery('weather', fetchWeather)
+  if (isError) {
+    return <p>Error: {error.message}</p>
+  }
+
+  return (
+    <figure>
+      <img src={`https://openweathermap.org/img/wh/${data?.weather?.[0]?.icon}.png`}
+        alt={data?.weather?.[0]?.main} />
+
+      <figcaption>{data?.weather?.[0]?.description}</figcaption>
+    </figure>
+  )
+}
+```
+
+```
+Index.js
 
 
+import {
+  QueryClient,
+  QueryClientProvider
+} from 'react-query'
+import QueryFetch from './QueryBasic.js'
+
+
+const cli = new QueryClient()
+root.render(
+  <QueryClientProvider client={cli}?
+    <QueryFetch />
+  </QueryClientProvider>
+)
 ```
