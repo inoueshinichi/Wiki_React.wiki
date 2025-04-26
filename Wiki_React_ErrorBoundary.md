@@ -61,7 +61,8 @@ react.render(
 ## ErrorBoundaryで詳細なエラーメッセージを生成する
 + △ fallback属性を使う
 + ◯ fallbackRender属性を使う
-
++ onReset属性: リセット(リトライ)時のコールバック関数を登録.
++ 処理の流れ: ErrorBoundaryで囲ったコンポーネントでエラー発生 → fallbackRender属性 → onReset属性
 ```
 ErrorRetryThrow.js
 
