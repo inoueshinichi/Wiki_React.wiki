@@ -63,8 +63,20 @@ react.render(
 + ◯ fallbackRender属性を使う
 
 ```
-ErrorRetryRoot.js
+ErrorRetryThrow.js
 
+export default function ErrorRetryThrow() {
+  // 60%の確率でエラーを発生させる
+  if (Math.random() < 0.6) {
+    throw new Error('Error is occurred')
+  }
+  return (
+    <p>正しく描画されました</p>
+  )
+}
+
+
+ErrorRetryRoot.js
 
 import { ErrorBoundary } from 'react-error-boundary'
 import ErrorRetryThrow from './ErrorRetryThrow'
