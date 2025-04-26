@@ -135,6 +135,15 @@ errors
 + エラーなしの場合, `errors.フィールド名`の参照結果は`null`になる
 + エラーありでmessageを見る場合, `errors.フィールド名?.message`を参照する
 
+## サブミット時に処理するhandleSubmit関数
++ `handleSubmit(onsubmit [, onerrors])`
++ onsubmit: 検証成功時実行
++ onerrors: 失敗時実行
++ onsubmit, onerrorsの引数: `onsubmit(data, e), onerrors(data, e)`
++ data: `{ フィールド名: 値, ... }`
++ e: Errorオブジェクト
+
+
 
 
 ## 非制御コンポーネントのフォーム
