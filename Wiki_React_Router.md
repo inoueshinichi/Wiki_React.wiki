@@ -18,9 +18,9 @@
 
 
 ## ReactRouterの機能一覧
-+ useParam() : パスコンバータ情報
-+ useSearchParam() : クエリ情報
-+ useLocation() : state属性
++ useParam() : パスコンバータ情報 /path/to/:param?
++ useSearchParam() : クエリ情報 /path/to/content?k=v
++ useLocation() : state属性 WebブラウザのLocation API
 + useMatches() : handle属性
 + useLoaderData() : loader属性
 + useRouteError, isRouteResponse() : error属性
