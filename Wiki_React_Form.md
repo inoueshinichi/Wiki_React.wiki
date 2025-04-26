@@ -225,8 +225,21 @@ return (
 )
 ```
 
-## 非制御コンポーネントのフォーム
-+ <input>: defaultValue
-+ <input type="checkbox" defaultChecked>
-+ <textarea defaultValue="~">
-+ <select defaultValue="~">
+# 非制御コンポーネントのフォーム
++ 対象のタグは`<input>`タグ
++ defaultValue: 初期値
++ defaultChecked: 初期チェックON
+```
+<input type="checkbox" defaultChecked/>
+<textarea defaultValue="..."/>
+<select defaultValue="..."/>
+```
+```
+<form>
+  <fieldset>
+  <legend>...</legend>
+  <input type="radio" checked={ form.■ == ▲ }/>
+  ...
+  </fieldset>
+</form>
+```
