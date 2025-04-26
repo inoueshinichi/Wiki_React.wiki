@@ -171,6 +171,35 @@ errors
 + 検証メッセージを必要としない場合, つまり検証失敗という事実のみ検出できればよいのであれば, (A)で単にfalseを返す.
 
 
+## フォームの状態に応じてフォームの表示を制御する方法
++ formStateオブジェクトの参照でフォームの状態を検知できる
+
+### formStateオブジェクトの中身
++ isDirty
++ dirtyFields
++ touchedFields
++ isSubmitted
++ isSubmitSuccessful
++ isSubmitting
++ isLoading
++ submitCount
++ isValid
++ isValidating
++ errors
+
+```
+// 検証に成功した場合だけ有効になる送信ボタンの実装
+
+const { register, handleSubmit, formState: { errors, isDirty, isValid } } = useForm({...})
+...
+return (
+  <form ...>
+    ...
+    <button type="submit" disabled={ !isDirty || !isValid }>送信</button>
+  </form>
+)
+```
+
 ## 非制御コンポーネントのフォーム
 + <input>: defaultValue
 + <input type="checkbox" defaultChecked>
