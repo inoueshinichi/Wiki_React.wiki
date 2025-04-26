@@ -170,6 +170,35 @@ errors
 + `ルール`(`対象フィールドの入力値`,`フォーム全体の入力値`)
 + 検証メッセージを必要としない場合, つまり検証失敗という事実のみ検出できればよいのであれば, (A)で単にfalseを返す.
 
+### 検証ライブラリYup
++ https://github.com/jquense/yup
+
+#### インストール
++ `npm install @hookform/resolversyup`
+
+```
+import { yupResolver } from '@hookform/resolvers/yup'
+import * as yup from 'yup'
+
+const schema = yup.object({...})
+...
+const { register, handleSubmit, formState: { errors } } = useForm(
+  {
+    ...
+    resolver: yupResolver(schema) // ルール追加 yup.addMethod(●, '●', function {})
+  }
+
+
+
+YupJPErrorMessage.js
+
+// Yupのエラーメッセージの日本語化
+import * as yup from 'yup'
+const jpLocale = { ... } // エラーメッセージ情報を定義
+yup.setLocale(jpLocale) // 設定
+export default yup // エクスポート
+
+```
 
 ## フォームの状態に応じてフォームの表示を制御する方法
 + formStateオブジェクトの参照でフォームの状態を検知できる
