@@ -200,6 +200,31 @@ return (
 )
 ```
 
+```
+// フォーム処理をしている間は, その値のメッセージを表示する
+
+const { register, handleSubmit, formState: { errors, isDirty, isValid, isSubmitting } } = useForm({...})
+
+const onsubmit = data => {
+  return new Promise(reolve => {
+    setTimeout(() => {
+      resolve()
+      console.log(data)
+    }, 4000)
+  })
+}
+
+...
+
+return (
+  <form>
+    ...
+    <button type="submit" disabled={ !isDirty || !isValid || isSubmitting }>送信</button>
+  </form>
+  { isSubmitting && <div>...送信中...</div> }
+)
+```
+
 ## 非制御コンポーネントのフォーム
 + <input>: defaultValue
 + <input type="checkbox" defaultChecked>
