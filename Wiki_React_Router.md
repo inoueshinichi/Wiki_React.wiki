@@ -115,3 +115,24 @@ const routeBasic = createBrowserRouter(
 )
 ```
 
+## Outletによるリンク先表示領域の作成
+```
+import { 
+  Link,
+  Outlet,
+} from "react-router-dom"
+
+export default RouteApp() {
+  return (
+    <>
+      <ul>
+        <li><Link to="/">トップ画面</Link></li>
+        <li><Link to="/article">記事画面</Link></li>
+        <li><Link to="/about">概要画面</Link></li>
+      </ul>
+      <hr />
+      <Outlet />
+    </>
+  )
+}
+```
