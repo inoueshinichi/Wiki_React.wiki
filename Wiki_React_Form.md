@@ -122,6 +122,21 @@ const { onChange, onBlue, ref, name } = register('gender', {...})
 />
 ```
 
+## 検証結果を参照するerrorsオブジェクト
++ 検証の可否(true/false)は, useForm関数から取り出したerrorsオブジェクトを参照することで取り出せる.
+```
+errors
+     |- フィールド名
+     |            |- type ... 検証の種類
+                  |- ref ... 対象DOMへの参照
+                  |- message
+```
++ エラーの有無だけを確認するだけであれば, `errors.フィールド名`の参照だけでOK
++ エラーなしの場合, `errors.フィールド名`の参照結果は`null`になる
++ エラーありでmessageを見る場合, `errors.フィールド名?.message`を参照する
+
+
+
 ## 非制御コンポーネントのフォーム
 + <input>: defaultValue
 + <input type="checkbox" defaultChecked>
