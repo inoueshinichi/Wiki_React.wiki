@@ -87,3 +87,22 @@ const routesBasic = createBrowerRouter(...)
 + window : 利用するwindowオブジェクト(主にテスト用途)
 
 
+## ルーティングテーブルをタグ形式で表現する方法. 最も効率が良い
+```
+import {
+  Route,
+  createBrowerRouter,
+  createRoutesFromElement, // タグ形式をオブジェクト配列に変換する関数
+} from 'react-router-dom'
+
+const routeBasic = createBrowserRouter(
+  createRoutesFromElements(
+    <Route element={ <RouteApp /> }>
+      <Route path="/" element={ <TopPage/> } />
+      <Route path="/article" element={ <ArticlePage /> } />
+      <Route path="/about" element={ <AboutPage /> } />
+    </Route>
+  )
+)
+```
+
