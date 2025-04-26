@@ -2,6 +2,10 @@
 + 通常のReactにおけるエラー処理は, アプリ全体が固まる.
 + ErrorBoundaryを使って, 例外を捕捉してアプリ内で例外を飲み込める.
 + ErrorBoundaryを用いて特定のエラー発生領域のみを非表示にしたりできる.
++ ErrorBoundaryはあくまで、描画過程で発生するエラーのみ捕捉できる.
++ イベントハンドラなどの非同期コードで発生するエラーは、デフォルトで捕捉対象外.
++ コンポーネント内で定義されたハンドラ内定義のエラーも同様に捕捉できない.
++ 捕捉できないエラーの対処は, useErrorBoundaryを使う.
 
 ## 参考
 +
@@ -108,5 +112,29 @@ export default function ErrorRetryRoot() {
   )
 
 } // ErrorRetryRoot 
+```
+
+## useErrorBoundaryでErrorBoundaryで捕捉できない描画関連以外のエラーを補足する方法
++ 
+
+```
+import {
+  useErrorBoundary
+} from 'react-error-boundary'
+
+export default function ErrorEvent() {
+  const { showBoundary } = useErrorBoundary()
+  const handleClick = () => {
+    try {
+      // コンポーネント内定義ハンドラー内で発生するエラー
+      throw new Error('Error is occurred')
+    } catch (e) {
+      // ハンドラ内で発生したエラーをErrorBoundaryに引き継ぐ
+      showBoundary(e)
+    }
+  }
+  // showBoundary(error) -> ErrorBoundaryに例外情報を渡す
+  // resetBoundary() -> ErrorBoundaryをリセットして配下のコンポーネントを再描画
+}
 ```
 
