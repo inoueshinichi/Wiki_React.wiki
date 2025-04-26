@@ -143,7 +143,32 @@ errors
 + data: `{ フィールド名: 値, ... }`
 + e: Errorオブジェクト
 
+## 独自の検証ルールを実装する
++ register関数に渡すoptionオブジェクトのvalidateプロパティ(オブジェクト)で独自の検証ルールを実装できる
 
+```
+<label htmlFor="memo">備考:</label><br />
+<textarea id="memo", { ...register("memo",
+  { required: "備考は必須です",
+    ...,
+    validate: {
+      ng: (value, formValues) => {
+        // 不適切ワードを準備
+        const ngs = ['暴力', '死', 'グロ']
+        for (const ng of ngs) {
+          if (value.includes(ng)) {
+            return "備考にNGワードが含まれています"
+          }
+        }
+        return true /// (A)
+     }
+   },
+ })
+}/>
+```
++ rule(value, formValues)
++ `ルール`(`対象フィールドの入力値`,`フォーム全体の入力値`)
++ 検証メッセージを必要としない場合, つまり検証失敗という事実のみ検出できればよいのであれば, (A)で単にfalseを返す.
 
 
 ## 非制御コンポーネントのフォーム
