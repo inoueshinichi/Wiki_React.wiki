@@ -20,10 +20,10 @@
 
 
 ## ReactRouterの機能一覧
-+ useParam() : パスコンバータ情報 /path/to/:param?
++ useParam() : パスコンバータ情報 /path/to/:param[?], /path/to/*, {'*': keyword}
 + useSearchParam() : クエリ情報 /path/to/content?k=v
-+ useLocation() : state属性 WebブラウザのLocation API
-+ useMatches() : handle属性
++ useLocation() : state属性 Web History API. シリアライズ可能な情報とURLパスの履歴をセットで管理できる.
++ useMatches() : handle属性 任意の型が利用できる.
 + useLoaderData() : loader属性
 + useRouteError, isRouteResponse() : error属性
 + Form : formのaction属性
@@ -31,7 +31,7 @@
 + action : action関数
 + element : Component関数
 + errorElement : ErrorBoudary関数
-+ <Outlet context={...}/> OutletContext useOutletContext()
++ <Outlet context={...}/> OutletContext useOutletContext() : 配下コンポーネントに情報を渡す
 + lazy : 遅延読み込み関数
  
 ## 例
@@ -69,12 +69,21 @@ const routesBasic = createBrowerRouter(...)
 + index : インデックスルートであるか否か
 + children : 配下のルート定義
 + caseSensitive : 大文字と小文字を区別するか否か
-+ loader : データ取得のためのローダー関数
++ loader : ({params}) => return ●; paramsは, Fetch APIのRequestオブジェクトなど. useLoadData()関数も使う. データ取得のためのローダー関数
 + action : ルートは以下をサブミットしたときに呼び出されるアクション関数(Form関連)
 + element : Route要素
-+ errorElement : ルーティング/ローディング際のエラー時に描画するReact要素
++ errorElement : ルーティング/ローディング際のエラー時に描画するReact要素. useRouteError()関数を使う. エラー(例外)はバブリングする.
 + handle : アプリ固有のデータ
 + lazy : 遅延読み込み用の関数
+
+#### Fetch APIのRequestオブジェクトのプロパティ
++ body : ReadableStream型
++ cache : キャッシュモード
++ headers : Headers型
++ method : リクエストメソッド
++ mode : クロスオリジン設定
++ referrer : リクエスト元アドレス(リファラ)設定
++ url : リクエスト先URL
 
 ### ルーティングテーブルを作る方法(関数)
 1. createBrowserRouter() : 一般的
