@@ -101,7 +101,26 @@ export default function FormBasic() {
 }     
 ```
 
+## register関数の戻り値
++ 下記は固定
+```
+{
+  onChange: *,
+  onBlur: *,
+  ref: *,
+  name: *,
+}
+```
 
+```
+<input type="radio", value="female"
+  { ...register('gender', {...} }/>
+↓ 等価
+const { onChange, onBlue, ref, name } = register('gender', {...})
+<input type="radio" value="female"
+  onChange={ onChange } onBlue={ onBlur } ref={ ref } name={ 'female' }
+/>
+```
 
 ## 非制御コンポーネントのフォーム
 + <input>: defaultValue
