@@ -98,21 +98,38 @@ const routesBasic = createBrowerRouter(...)
 
 ## ルーティングテーブルをタグ形式で表現する方法. 最も効率が良い
 ```
+import React from 'react';
+import logo from './logo.svg';
+import './App.css';
+
+
 import {
   Route,
-  createBrowerRouter,
-  createRoutesFromElement, // タグ形式をオブジェクト配列に変換する関数
+  Routes,
+  RouterProvider,
+  createBrowserRouter,
+  createRoutesFromElements, // タグ形式をオブジェクト配列に変換する関数
 } from 'react-router-dom'
 
-const routeBasic = createBrowserRouter(
-  createRoutesFromElements(
-    <Route element={ <RouteApp /> }>
-      <Route path="/" element={ <TopPage/> } />
-      <Route path="/article" element={ <ArticlePage /> } />
-      <Route path="/about" element={ <AboutPage /> } />
-    </Route>
+import RouteApp from "./components/RouteApp"
+import TopPage from "./components/TopPage"
+
+
+
+export default function App() {
+
+  const scaffold = createBrowserRouter(
+    createRoutesFromElements(
+        <Route path="/" element={ <RouteApp /> } >
+          <Route  path="/top" element={ <TopPage /> } />
+        </Route>
+    )
   )
-)
+
+  return (
+    <RouterProvider router={scaffold} />
+  )
+}
 ```
 
 ## Outletによるリンク先表示領域の作成
