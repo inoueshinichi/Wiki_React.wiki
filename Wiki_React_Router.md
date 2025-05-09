@@ -316,7 +316,7 @@ or
 const { '*': keywords } = useParams()
 ```
 
-### クエリ情報の取得
+### クエリパラメータ
 ```
 <Route path="/bookQuery" element={<BookQueryPage/>}/>
 
@@ -336,4 +336,73 @@ export default function BookQueryPage() {
 + params.getAll(name)
 + params.has(name)
 + ページを一意に特定するための情報 -> ルートパラメータを使用する. そうでない場合, クエリ情報を利用する.
+
+
+### リンク固有情報
++ state属性を使う
++ History APIのシリアライズ可能なオブジェクトなら何でも格納できる変数を用いている
++ 履歴単位で状態を管理するための情報
++ 動的な情報のために使用する
+
+```
+<Route path="/bookState" element={<BookStatePage/>}/>
+
+<NavLink to="/bookState" state="978-4-8156-1336-5"/>
+
+// BookStatePage.js
+import { useLocation } from 'react-router-dom'
+export default function BookStatePage() {
+  const { state: isbn } = useLocation() // Locationオブジェクトをデストラクチャリング
+  return (
+    <>
+      <p>ISBNコード: {isbn}</p>
+    </>
+  )
+}
+```
++ Locationオブジェクトは, windowのプロパティ.
++ pathname state
++ search key
++ hash
+
+
+### コンポーネント間状態管理
++ ルートで連結している親コンポーネントから子コンポーネントに情報を渡す.
+
+```
+createRoutesFromElements(
+  <Route element={<RouterParam/>}>
+    <Route element={<TopPage/>}/>
+  </Route>
+)
+
+// RouterParam.js
+import { useState } from 'react'
+import { NavLink, Outlet } from 'react-router-dom'
+
+export default function RouterParam() {
+  const [count, setCount] = useState(0)
+
+  return (
+    <>
+      <p>アクセス数: {count}</p>
+      <Outlet context={[count,setCount]}/>
+    </>
+  )
+}
+
+
+// TopPage.js
+import { useEffect } from 'react'
+import { useOutletContext } from 'react-router-dom'
+
+export default function TopPage() {
+  const [, setCount] = useOutletContext()
+
+  useEffect(() => setCount(c => c+1), [setCount])
+
+  return <p>トップページ</p>
+}
+```
+
 
