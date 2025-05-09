@@ -252,6 +252,15 @@ export default function InfoPage() {
 
 ### navigation
 + プログラムからのページ移動
++ navigate(to[, opts]) リンク先パス
++ navigate(delta) ページ履歴スタックの移動量
++ History APIのgoに相当.
+#### opts
++ replace: 履歴を追加しないリンクを生成
++ state: リンク先に対して値を渡す. state属性
++ relative: 相対パス扱い.
++ preventScrollReset: スクロール復元無効化
+
 ```
 import {
   useNavigate
