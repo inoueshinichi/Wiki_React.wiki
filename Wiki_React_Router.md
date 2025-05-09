@@ -196,3 +196,50 @@ export default RouteApp() {
 + end属性: ルーティングにおけるパスマッチングの厳密性を考慮. e.g. 末尾の`/`なしを`/`ありと判断するなど.
 
 
+### <Link>要素
+
+#### <Link>要素で利用できる主な属性
+
+##### replace属性
++ JSの`location.replace`に相当. HistoryAPIのページスタックのページ要素自体を書き換える.
++ ブラウザーの履歴に記録されず、「戻る」ボタンが使えなくなる
+```
+<Link to="/about" replace>ページ書き換え</Link>
+```
+
+##### relative属性
++ ReactRouterはルート定義を起点とした階層ルートでコンポーネント指定を基本とするが、相対パスが使えるようになる.
+```
+const routesLink = createBrowserRouter(
+  createRoutesFromElements(
+    <Route element={<RouteApp/>}/>
+      <Route path="/" element={<TopPage/>}/>
+      <Route path="/article" element={<Article/>}/>
+      <Route path="/article/info" element={<InfoPage/>}/>
+    </Route>
+ )
+)
+
+
+// 絶対パス指定の場合
+export default function InfoPage() {
+  return (
+    <>
+      <p>Infoページです。</p>
+      <Link to="..">トップページ</Link>
+    </>
+  )
+}
+
+
+// 相対パス指定の場合
+export default function InfoPage() {
+  return (
+    <>
+      <p>Infoページです。</p>
+      <Link to=".." relative="path">記事</Link>
+  )
+}
+```
++ デフォルト: relative="route"
+
