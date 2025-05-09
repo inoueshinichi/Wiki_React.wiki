@@ -132,6 +132,24 @@ export default function App() {
 }
 ```
 
+### 複数階層の入れ子
+
+#### タグ表現の場合
++ 更に<Route>タグを追加してネストする
+
+#### オブジェクト配列表現の場合
+```
+const routesLink = createBrowserRouter([
+  { path: '/', element: <RouterApp/>,
+    children: [
+      { path: '', element: <TopPage/> },
+      { path: 'article', element: <ArticlePage/> },
+      { path: 'about', element: <AboutPage/> },
+    ]
+  } 
+])
+```
+
 ## Outletによるリンク先表示領域の作成
 ```
 import { 
