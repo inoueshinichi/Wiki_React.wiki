@@ -177,7 +177,7 @@ export default RouteApp() {
 ```
 
 
-### <NavLink>要素
+### NavLink要素
 + ナビゲーションに特化したリンク要素
 + リンクがactiveな場合に特別なスタイルを適用する.
 ```
@@ -196,7 +196,7 @@ export default RouteApp() {
 + end属性: ルーティングにおけるパスマッチングの厳密性を考慮. e.g. 末尾の`/`なしを`/`ありと判断するなど.
 
 
-### <Link>要素
+### Link要素
 
 #### <Link>要素で利用できる主な属性
 
@@ -242,4 +242,33 @@ export default function InfoPage() {
 }
 ```
 + デフォルト: relative="route"
+
+##### reloadDocument属性
++ ページ全体をリフレッシュする
+```
+<Link to="/" reloadDocument>トップ</Link>
+```
+
+
+### navigation
++ プログラムからのページ移動
+```
+import {
+  useNavigate
+} from 'react-router-dom'
+
+export default function AboutPage() {
+  const navigate = useNavigate()
+  const handleClick = () => navigate('/')
+
+  return (
+    <>
+      <p>Aboutページ</p>
+      <button type="button" onClick={handleClick}>
+        トップページへ移動
+      </button>
+    </>
+  )
+}
+```
 
