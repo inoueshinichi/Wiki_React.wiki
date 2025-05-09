@@ -291,3 +291,49 @@ export default function AboutPage() {
 | ルート固有情報 | useMatch, useMatchs | handle属性 |
 
 
+### ルートパラメータ
+```
+<Route path="/book/:isbn" element={<BookPage/>}/>
+
+
+// BookPage.js
+import { useParams } from 'react-router-dom'
+export default function BookPage() {
+  const params = useParams()
+  return (
+    <p>ISBNコード: {params["isbn"]}</p>
+  )
+}
+```
++ "/book/:isbn?"は、省略可を示す.
++ 可変長パラメータ "/book/*"
+```
+params = useParams()
+const value = params['*']
+
+or 
+
+const { '*': keywords } = useParams()
+```
+
+### クエリ情報の取得
+```
+<Route path="/bookQuery" element={<BookQueryPage/>}/>
+
+<NavLink to="/bookQuery?isbn=978-4-8156-1336-5">
+
+// BookQueryPage.js
+import { useSearchParams } from 'react-router-dom'
+export default function BookQueryPage() {
+  const [params, setParams] = useSearchParams()
+  return (
+    <p>ISBNコード: {params.get('isbn')}</p>
+  )
+}
+```
++ paramsは, ブラウザ標準のURLSearchParamsオブジェクト
++ params.get(name)
++ params.getAll(name)
++ params.has(name)
++ ページを一意に特定するための情報 -> ルートパラメータを使用する. そうでない場合, クエリ情報を利用する.
+
