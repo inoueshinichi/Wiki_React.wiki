@@ -281,3 +281,13 @@ export default function AboutPage() {
 }
 ```
 
+## Router機能(リンク元からリンク先へ値渡し)
+| 機能名 | メソッド | 引数 |
+| :-- | :-- | :-- |
+| ルートパラメータ | useParam | path/to/:param |
+| クエリパラメータ | useSearchParam | ?key=value |
+| リンク固有情報 | useLocation | History APIのstate属性 |
+| コンポーネント間状態管理 | OutletContext, useOutletContext | `<Outlet context={■, set■}/>` |
+| ルート固有情報 | useMatch, useMatchs | handle属性 |
+
+
