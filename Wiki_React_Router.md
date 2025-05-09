@@ -405,4 +405,121 @@ export default function TopPage() {
 }
 ```
 
+### ルート固有情報
+＋ <Route>要素に対してhandle属性を用いて任意の情報をリンク先に渡す.
++ handle属性を取得するのはuseMatches関数.
++ 戻り値は次のプロパティを持つオブジェクト配列
+```
+[
+  {
+    id: ルートを特定するid値,
+    pathname: パス名,
+    data: ローダーから取得したデータ,
+    params: パラメータ情報,
+    hendle: handle属性から渡された値,
+  },
+  ...
+]
+```
+
+
+```
+// RoutesHandle.js
+import {
+  Route,
+  createBrowserRouter,
+  createRoutesFromElement
+} from 'react-router-dom'
+
+import TopPage from './TopPage'
+import BookPage from './BookPage'
+import RouterParam from './RouterParam'
+
+const routesHandle = createBrowserRouter(
+  <Route element={<RouterParam/>}>
+    <Route path="/" 
+      element={<TopPage/>}
+      handle={{
+        title: 'トップ',
+        keywords: 'React, Router, JS',
+        description: '内容'
+      }}
+     />
+    <Route path="/book/:isbn?"
+      element={<BookPage/>}
+      handle={{
+        title: "書籍詳細 - %s",
+        keywords: "React, %s",
+        description: "%s"
+      }}
+    />
+  </Route>
+)
+
+export default routesHandle
+
+// Index.js
+import routesHandle from "./RoutesHandle"
+import { HelmetProvider } from "react-helmet-async"
+
+export default function Index() {
+  return (
+    <HelmetProvider>
+      <RouterProvider router={routeHandle} />
+    </HelmetProvider>
+  )
+}
+
+// MyHeader.js
+import { Helmet } from 'react-helmet-async'
+import { useMatches } from 'react-router-dom'
+
+export default function MyHeader(props) {
+  let {
+    title = "React入門",
+    keywords = "React, JS, フレームワーク",
+    description = "React"
+  } = useMatches().at(-1).handle ?? {}
+
+  title = title.replace('%s', props.title)
+  keywords = keywords.replace('%s', props.keywords)
+  description.replace('%s', props.description)
+  
+  // <header>要素に埋め込む要素を準備
+  return (
+    <Helmet>
+      <title>{title}</title>
+      <meta name="keywords" content={keywords}/>
+      <meta name="description" content={description}/>
+    </Helmet>
+  )
+}
+
+// TopPage.js
+import MyHeader from './MyHeader'
+export default function TopPage() {
+  return (
+    <>
+      <MyHeader />
+      <p>トップページ</p>
+    </>
+  )
+}
+
+// BookPage.js
+import MyHeader from './MyHeader'
+import books from '...'
+
+export default function BookPage() {
+  const { isbn='978-4-8156-0812-9' } = useParam()
+  const { title, summary } = books.find(b => isbn === b.isbn)
+  return (
+    <>
+      <MyHeader title={ title } keywords={ title } description={ summary }/>
+      <p>ISBNコード: {isbn}<p>
+    </>
+  )
+}
+```
++ npm install react-helmet-async
 
