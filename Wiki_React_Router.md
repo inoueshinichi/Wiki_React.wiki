@@ -52,6 +52,10 @@ import {
     </Routes>
   </BrowserRouter>
 </React.Fragment>
+
+...
+
+<Link to="...">リンクへ移動</Link>
 ```
 
 ## ルーティングテーブルの定義
@@ -171,3 +175,24 @@ export default RouteApp() {
   )
 }
 ```
+
+
+### <NavLink>要素
++ ナビゲーションに特化したリンク要素
++ リンクがactiveな場合に特別なスタイルを適用する.
+```
+<NavLink to="/">トップ</NavLink>
+```
+
+#### 特別なスタイルの適用方法
+1. className属性に関数を指定
+2. style属性にオブジェクト形式で直接CSSを記入する
+
+#### リンクの状態を知るプロパティ
++ isActive `<NavLink className={}/>`
++ isPending `<NavLink style={}/>`
+
+#### プロパティ
++ end属性: ルーティングにおけるパスマッチングの厳密性を考慮. e.g. 末尾の`/`なしを`/`ありと判断するなど.
+
+
