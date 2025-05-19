@@ -362,4 +362,51 @@ const increment = useCallback(() => {
 }, [])
 ```
 
+## 優先順位の低いState更新を制御する
+### 複数のStateに応じてページを制御する例
++ 選択された書籍(ISBN)と付随コメントリストの2つをStateとして管理
+```
+// HookTransition.js
+import {
+  useState
+} from 'react'
+import book from './book'
+import commentList from './comments'
+import {
+  BookDetails,
+  CommentList
+} from './HookTransitionChild'
+
+
+export default function HookTransition() {
+  // ISBNとコメント
+  const [isbn, setIsbn] = useState('')
+  const [comments, setComments] = useState([])
+  
+  // 選択ボックスの変更に応じてstateに反映
+  const handleChange = e => {
+    const isbn = e.target.value
+    setIsbn(isbn)
+    setComment(commentList.filter(c => c.isbn === isbn))
+  }
+
+  return (
+    <React.Fragment>
+      <select onChange={ handleChange }>
+        <option value="">選択してください</option>
+        { books.map(b => (
+            <option key={b.isbn} value={b.isbn}>{ b.title }</option>
+          )
+        )}
+      </select>
+      <BookDetails isbn={ isbn } />
+      <hr />
+      <CommentList src={ comments } />
+    </React.Fragment>
+  )
+}      
+```
++ Reactでは, setIsbnとsetCommentを同時にまとめて更新してしまう. メリットでもあり融通が聞かないこともある.
+
+
 
