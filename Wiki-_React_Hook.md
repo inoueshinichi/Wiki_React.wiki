@@ -141,5 +141,20 @@ import {
 
 export default function HookCallbackRef() {
   const [show, setShow] = useState(false)
-  
+  const handleClick = () => setShow(!show)
+  // コールバックRef
+  const CallbackRef = elem => elem?.focus()
+
+  return (
+    <>
+    { show &&
+      <div>
+        <label htmlFor="address">住所</label>
+        <input type="text" id="address" ref={CallbackRef} />
+      </div>
+    }
+    </>
+  )
+} 
 ```
+
