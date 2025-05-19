@@ -20,6 +20,7 @@
 + useRef
 + forwardRef
 + useImperativeHandle
++ コールバックRef
 
 ### メモ化
 + useMemo
@@ -123,5 +124,22 @@ const MyTextBox = forwardRef(({ label }, ref) => {
     </label>
   )
 })
+```
 
+## コールバックRef
++ useRefにコールバックを格納する
++ 配下コンポーネントでコールバックを実行できる
++ コールバックに紐づいた要素オブジェクトが生成/破棄されるタイミングで関数を呼び出すことができる
+
+```
+// HookCallbackRef.js
+import {
+  useEffect,
+  useRef,
+  useState,
+} from 'react'
+
+export default function HookCallbackRef() {
+  const [show, setShow] = useState(false)
+  
 ```
