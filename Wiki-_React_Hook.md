@@ -315,3 +315,51 @@ export function HookContextGrandChild() {
   )
 }
 ```
+
+#### 複数プロバイダーを利用する場合(useContext)
+```
+<MyAppContext.Provider value={ config }>
+  <MyRouterContext.Provider value={ router }>
+    ...
+  </MyRouterContext>
+</MyAppContext>
+```
+
+## メモ化
++ メモ化はパフォーマンスの問題が発生してからでOK
++ useMemo・・・オブジェクト変数(参照系)のメモ化
++ useCallback・・・コールバックハンドラのメモ化
++ memo・・・コンポーネントのメモ化
+
+### useMemo
++ モニター配列[]の中身が変化しなければメモ化
+```
+const heavyProcess = useMemo(() => { 
+  sleep(1000)
+  return count1 + 100
+}, [count1])
+```
+
+### memo
++ コンポーネントのpropsが変化するまでメモ化
+```
+import {
+  memo
+} from 'react'
+
+export MyButton = memo({ id, handleClick, children }) => {
+  ...
+  return ...
+})
+```
+
+### useCallback
++ ハンドラーをメモ化したコンポーネントに意味を成す
++ useCallbackとmemoはセットで使用する
+```
+const increment = useCallback(() => {
+  return setCount1(c => c + 1)
+}, [])
+```
+
+
