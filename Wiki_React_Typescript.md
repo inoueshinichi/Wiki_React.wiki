@@ -69,3 +69,44 @@ const root = ReactDOM.createRoot(document.getElementById('root') as HTMLElement)
 + NodeNullable<T> : 共用体型Tからnull, undefinedを除外する
 + Parameters<T>: 共用体型Tから引数の型を抽出する
 + ReturnType<T>: 関数型Tから戻り値の型を抽出する
+
+## tsconfig.jsの設定と効果
+### トップレベルプロパティ
++ files : トランスパイル対象のファイル群 (絶対/相対パス両方OK)
++ include : トランスパイル対象のファイルパターン (globライク)
++ exclude : トランスパイル対象外のファイルパターン (globライク)
++ compilerOptions : トランスパイルの動作
+
+#### globライクのワイルドカード
+| ワイルドカード | 概要 |
+| :-- | :-- |
+| * | 0個以上の文字にマッチ |
+| ? | 1文字以上の文字にマッチ |
+| **/ | 任意のサブフォルダに再帰マッチ |
+
+#### compilerOptions
+##### 基本
++ target : 変換結果のJSバージョン(es3, es5, es2015 ~ 2022, esnext)など
++ lib : トランスパイル時に利用するライブラリ (es2015 ~ 2020, esnext, dom)など
++ allowJS : *.jsファイルのインポートを許可するか
++ noEmit : trueでコンパイル結果を出力しない
++ jsx : *.tsxをトランスパイルする歳の出力形式(preserve, react, react-jsx)など
+
+##### モジュール
++ paths : モジュールの検索先
++ module : JSモジュールの形式(none, commonjs, amd, system, umd, esnext, nodenext)など
++ moduleResolution : モジュールの解決方法(node, nodenext, classic)など
++ resolveJsonModule : *.jsonファイルのインポートを許可するか
++ isolateModules : モジュールを個々に処理する際, 解決できない場合、警告を発するか
+
+##### 解釈
++ skipLibCheck : 型定義ファイルのチェックをスキップするか
++ esModuleInterop : ECMAScriptとCommonJSモジュールの相互運用を可能にするか
++ allowSyntheticDefaultImports : デフォルトのexport記述なしでもデフォルトimportの記述を可能にするか
++ forceConsistentCasingInFileNames : ファイルパスの大文字/小文字を区別するか
+
+##### チェック
++ strict : 厳密なチェックを有効にする
++ noImplicitAny : 暗黙的なAny型をエラーとするか
++ strictNullChecks : null / undefined を禁止するか
++ noFallthroughCaseInSwitch : switch文でbreak忘れを検出するか
