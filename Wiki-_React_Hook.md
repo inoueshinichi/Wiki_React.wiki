@@ -462,5 +462,36 @@ export function CommentList({ src, isPending }) {
 + コンポーネント配下以外のトランジション利用はこちらを使う.
 
 
+## 特定の値の「遅延バージョン」を生成するuseDefferredValue
++ 特定の変数に対して適用する
++ Reactの再描画処理が余裕があるときに自動的に描画される
+```
+// HookDefferred.js
+import {
+  useDefferredValue,
+  useState
+} from 'react'
 
+
+export default function HookDefferred() {
+  const [text, setText] = useState('')
+
+  // 遅延バージョン
+  const deferText = useDefferredValue(text)
+
+  const handleChange = e => {
+    setText(e.target.value)
+    console.log(text, deferText)
+  }
+
+  return (
+    <>
+      <input type="text" value={text} onChange={handleChange} />
+      { [...Array(1000)].map((e, index) => {
+        <p key={index}>{ deferText }</p>
+      )}
+    </>
+  )
+}
+```
 
