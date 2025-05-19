@@ -29,7 +29,7 @@
 
 ### 遅延評価
 + useTransition
-+ useDefferedValue
++ useDeferredValue
 
 ### その他
 + useSyncExternalStore
@@ -462,22 +462,22 @@ export function CommentList({ src, isPending }) {
 + コンポーネント配下以外のトランジション利用はこちらを使う.
 
 
-## 特定の値の「遅延バージョン」を生成するuseDefferredValue
+## 特定の値の「遅延バージョン」を生成するuseDeferredValue
 + 特定の変数に対して適用する
 + Reactの再描画処理が余裕があるときに自動的に描画される
 ```
-// HookDefferred.js
+// HookDeferred.js
 import {
-  useDefferredValue,
+  useDeferredValue,
   useState
 } from 'react'
 
 
-export default function HookDefferred() {
+export default function HookDeferred() {
   const [text, setText] = useState('')
 
   // 遅延バージョン
-  const deferText = useDefferredValue(text)
+  const deferText = useDeferredValue(text)
 
   const handleChange = e => {
     setText(e.target.value)
@@ -495,3 +495,33 @@ export default function HookDefferred() {
 }
 ```
 
+```
+// HookDeferredTransition.js
+import {
+  useDeferredValue,
+  useState
+} from 'react'
+
+...
+
+export default function HookDeferredTransition() {
+  const [isbn, setIsbn] = useState('')
+  const [comments, setComments] = useState([])
+
+  // コメントの遅延バージョン
+  const deferredComments = useDeferredValue(comments)
+  const isPending = comments !== deferredComments // 遅延が終わるに従って徐々に指定値に近づいて、一致した際にtrue
+
+  const handleChange = e => {
+    const isbn = e.target.value
+    setIsbn(isbn)
+    setComments(commentList.filter(c => c.isbn === isbn))
+  }
+
+  return (
+    <>
+      ...
+      <CommentList src={deferredComments} isPending={isPending} />
+    </>
+}
+```
