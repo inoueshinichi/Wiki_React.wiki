@@ -407,6 +407,15 @@ export default function HookTransition() {
 }      
 ```
 + Reactでは, setIsbnとsetCommentを同時にまとめて更新してしまう. メリットでもあり融通が聞かないこともある.
++ setCommentによる書籍コメントの更新が遅延すると引きずられてsetIsbnによるisbnの更新も遅れる.
++ 課題としてUIが固まったようにみえてしまう.
++ 更新に順序付けできると嬉しい -> useTransitionフックを使う
 
 
+## useTransitionによる更新の順序付け
++ useTransitionを用いて対象の更新順序を下げる
+```
+
+
+```
 
