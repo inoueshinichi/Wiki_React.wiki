@@ -8,7 +8,7 @@
 
 ### ステート管理
 + useState
-+ useReduce
++ useReducer
 + useContext
 
 ### 副作用
@@ -158,3 +158,35 @@ export default function HookCallbackRef() {
 } 
 ```
 
+## 状態と処理を管理する useReducer
++ コンポーネントスコープのRedux
+```
+  [Action] ---> [dispatch] ----
+     ↑                        ↓
+   [UI] <--- [Store] <--- [Reducer]
+```
++ Reducer: State(Store)を更新する関数
++ Action: Reducerに渡す指示書
+
+```
+import {
+  useReducer
+} from 'react'
+
+export default function HookReducer({ init }) {
+  const [state, dispatch] = useReducer((state, action) => {
+    switch (action.type) {
+      case: 'update':
+        return { count: state.count + 1 }
+      default:
+        return state
+    }
+  }, { count: init })
+}
+
+...
+
+const handleClick = () => { dispatch({ type: 'update' }) }
+```
+
+### Reducerを複数のAction型に対応させる
