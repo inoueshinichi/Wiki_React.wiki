@@ -415,7 +415,52 @@ export default function HookTransition() {
 ## useTransitionによる更新の順序付け
 + useTransitionを用いて対象の更新順序を下げる
 ```
+import {
+  useState,
+  useTransition
+} from 'react'
+import book from './book'
+import commentList from './comments'
+import {
+  BookDetails,
+  CommentList
+} from './HookTransitionChild'
+
+export default function HookTransition() {
+  const [isbn, setIsbn] = useState('')
+  const [comments, setComments] = useState([])
+
+  // Transitionの準備
+  const [isPending, startTransition] = useTransition()
+
+  const handleChange = e => {
+    const isbn = e.target.value
+    setIsbn(isbn)
+    startTransition(() => {
+      setComments(commentList.filter(c => c.isbn === isbn))
+    })
+  }
+
+  return (
+    <React.Fragment>
+      ...
+      <hr />
+      <CommentList src={comment} isPending={isPending} />
+    </React.Fragment>
+  )
+}
 
 
+// HookTransitionChild.js
+export function CommentList({ src, isPending }) {
+  if (isPending) return <p>New Loading...</p> // isPending: trueで出力を切り替える
+  return (...)
+}
 ```
++ reactから直接importする方式ではisPendingが使えない.
++ `import { startTransition } from 'react'`
++ コンポーネント配下以外のトランジション利用はこちらを使う.
+
+
+
 
