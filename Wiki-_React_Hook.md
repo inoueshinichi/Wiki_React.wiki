@@ -222,3 +222,38 @@ export default function HookReducer({ init }) {
   )
 }
 ```
+
+### useReducerにおける動的な初期値の作り方
++ 初期値の次に初期値出力用関数を追加する
+```
+import {
+  useReducer
+} from 'react'
+
+function initCounter(init) {
+  console.log("initCounter is called.")
+  return {
+    count: Math.floor(Math.random() + (init + 1) 
+  }
+}
+
+export default function HookReducer({ init }) {
+  const [state, dispatch] = useReducer(
+    (state, action) => {
+      switch (action.type) {
+        case 'update':
+        return { count: state.count + action.step }
+      case 'reset':
+        return { count: state.init }
+      default:
+        return state
+      }
+    }, { count: init }, initCounter/* 初期化関数 */ )
+
+  ...
+
+  return ...
+}
+```
+
+
