@@ -256,4 +256,62 @@ export default function HookReducer({ init }) {
 }
 ```
 
+## 複数階層のコンポーネント間で値を受け渡す useContext
++ 複数コンポーネントに跨るuseState
 
+```
+import {
+  createContext
+} from 'react'
+import {
+  HookContextChild
+} from './HookContextChild'
+
+// コンテキストの初期化
+export const MyAppContext = createContext()
+
+// コンテキストに渡すオブジェクト
+const config = {
+  title: 'React入門',
+  lang: 'ja_JP',
+}
+
+
+export default function HookContext() {
+  // 配下のコンポーネントに対してProviderを設定
+  return (
+    <MyAppContext.Provider value={ config }>
+      <div id = "c_main">
+        <HookContextChild />
+      </div>
+    </MyAppContext>
+  )
+}
+
+// HookContextChild.js
+import {
+  useContext
+} from 'react'
+import {
+  MyAppContext
+} from './HookContext'
+
+export function HookContextChild() {
+  return (
+    <div id="c_child">
+      <HookContextGrandChild />
+    </div>
+  )
+}
+
+
+export function HookContextGrandChild() {
+  const { title, lang } = useContext(MyAppContext)
+
+  return (
+    <div id="c_grand_child">
+      { title } ({ lang })
+    </div>
+  )
+}
+```
