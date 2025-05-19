@@ -85,10 +85,43 @@ import {
   forwardRef
 } from 'react'
 
-const MyTextBox = forwardRef(({ label, ref }) => {
+const MyTextBox = forwardRef(({ label }, ref) => {
   return <label>{ label }: <input type="text" size="15" ref={ref} /></label>
 })
 
 export default MyTextBox
 ```
 
+## useImperativeHandle
++ 関数コンポーネント配下のメソッドを参照する
++ 上位コンポーネントに対して、公開したいメソッドを作る&絞る
+
+```
+// MyTextBox.js
+import {
+  forwardRef,
+  useImperativeHandle,
+  useRef,
+} from 'react'
+
+const MyTextBox = forwardRef(({ label }, ref) => {
+  // テキストボックスへの参照を準備
+  const input = useRef(null)
+  // 親コンポーネントに対して公開するメソッドを生成するオブジェクトを生成
+  useImperativeHandle(ref, () => {
+    return {
+      focus() {
+        input.current.focus()
+      }
+    }
+  }, [])
+
+  return (
+    <label>
+      { label }:
+      <input type="text" size="15" ref={ input } />
+    </label>
+  )
+})
+
+```
