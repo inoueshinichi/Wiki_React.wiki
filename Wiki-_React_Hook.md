@@ -510,7 +510,7 @@ export default function HookDeferredTransition() {
 
   // コメントの遅延バージョン
   const deferredComments = useDeferredValue(comments)
-  const isPending = comments !== deferredComments // 遅延が終わるに従って徐々に指定値に近づいて、一致した際にtrue
+  const isPending = comments !== deferredComments // 遅延が終わるに従って徐々に指定値に近づいて、一致した際にfalse
 
   const handleChange = e => {
     const isbn = e.target.value
@@ -525,3 +525,6 @@ export default function HookDeferredTransition() {
     </>
 }
 ```
++ useDeferredValueはuseTransitionのisPendingに相当する情報を持たない.
++ 非遅延バージョン(通常)と遅延バージョンの2つを用意して一致したらisPendig=falseにする戦法.
++ 代入先の変数は遅延バージョンにする. 一致した際は, comments === deferredComments になっている
